@@ -68,7 +68,7 @@ function xorEncode(str, keyBuf) {
 }
 
 function buildProtectedArtifacts() {
-  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'devstudio.html'), 'utf8');
   const cssRaw = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
   const cssMin = minifyCss(cssRaw);
 
@@ -154,7 +154,7 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    if (reqPath !== '/' && normRel !== '/index.html') {
+    if (reqPath !== '/' && normRel !== '/devstudio.html' && normRel !== '/index.html') {
       fs.stat(safeFilePath, (err, stat) => {
         if (!err && stat.isFile()) {
           const ext = path.extname(safeFilePath).toLowerCase();
@@ -198,10 +198,10 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let filePath = !insideRoot || reqPath === '/' ? path.join(ROOT, 'index.html') : safeFilePath;
+  let filePath = !insideRoot || reqPath === '/' ? path.join(ROOT, 'devstudio.html') : safeFilePath;
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
-      filePath = path.join(ROOT, 'index.html');
+      filePath = path.join(ROOT, 'devstudio.html');
     }
     const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });

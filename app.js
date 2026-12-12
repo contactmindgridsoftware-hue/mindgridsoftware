@@ -198,8 +198,8 @@ function initDevStudioNavigation() {
         { once: true }
       );
       const initialSrc = targetView
-        ? `Devstudio/index.html?view=${encodeURIComponent(targetView)}`
-        : 'Devstudio/index.html';
+        ? `Devstudio/devstudio.html?view=${encodeURIComponent(targetView)}`
+        : 'Devstudio/devstudio.html';
       devStudioFrame.setAttribute('src', initialSrc);
     } else {
       if (devStudioLoader) devStudioLoader.classList.add('d-none');
