@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL &amp; Oracle Query Studio — One Workbench</title>
+  <link rel="stylesheet" href="styles.css?v=35" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="workspace-body sidebar-collapsed">
+      <!-- Left Action Panel (Collapsed Icon-Only Rail by default; hover icons for menu cards) -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-panel-hdr">
+          <span class="nav-label" style="padding:0;">Quick Panel</span>
+          <button id="sidebarCollapseBtn" class="icon-btn sidebar-hide-btn" title="Expand menu" aria-label="Expand menu">
+            <span class="icon-slot" data-icon="chevronLeft" data-size="14"></span>
+          </button>
+        </div>
+        <div class="sidebar-quick-actions">
+          <div class="sa-group" data-group-box="library">
+            <button class="qa-btn qa-primary" id="qaOpenLibrary" data-view="library" aria-label="Ready-to-Use Query Library">
+              <span class="icon-slot" data-icon="library" data-size="14"></span>
+              <span>Query Library</span>
+            </button>
+            <div class="sa-popup" role="menu">
+              <button class="sa-popup-item" data-view="library" role="menuitem">
+                <span class="icon-slot" data-icon="library" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Ready-to-Use Query Library</div>
+                  <div class="dd-desc">Browse &amp; search 165+ SQL Server &amp; Oracle templates</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="sa-group" data-group-box="builder">
+            <button class="qa-btn qa-primary qa-popup-trigger" id="qaOpenBuilder" data-group="builder" aria-label="Query Builder & Utilities" aria-haspopup="true" aria-expanded="false">
+              <span class="icon-slot" data-icon="blocks" data-size="14"></span>
+              <span>Query Builder</span>
+              <span class="icon-slot qa-caret" data-icon="chevronDown" data-size="12"></span>
+            </button>
+            <div class="sa-popup" role="menu">
+              <button class="sa-popup-item" data-view="builder" role="menuitem">
+                <span class="icon-slot" data-icon="blocks" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Visual Query Builder</div>
+                  <div class="dd-desc">SELECT, JOIN, GROUP BY, UPDATE, Temp</div>
+                </div>
+              </button>
+              <button class="sa-popup-item" data-view="utilities" role="menuitem">
+                <span class="icon-slot" data-icon="wrench" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Utilities (Formatter &amp; IN-List)</div>
+                  <div class="dd-desc">Beautifier &amp; Oracle 1000-item IN splitter</div>
+                </div>
+              </button>
+              <button class="sa-popup-item" data-view="cheatsheet" role="menuitem">
+                <span class="icon-slot" data-icon="compare" data-size="14"></span>
+                <div>
+                  <div class="dd-title">SQL vs Oracle Map</div>
+                  <div class="dd-desc">T-SQL &amp; PL/SQL syntax comparison</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="sa-group" data-group-box="exec">
+            <button class="qa-btn qa-popup-trigger" id="qaOpenExec" data-group="exec" aria-label="EXEC Tool & Bulk EXEC" aria-haspopup="true" aria-expanded="false">
+              <span class="icon-slot" data-icon="terminal" data-size="14"></span>
+              <span>EXEC Tool</span>
+              <span class="icon-slot qa-caret" data-icon="chevronDown" data-size="12"></span>
+            </button>
+            <div class="sa-popup" role="menu">
+              <button class="sa-popup-item" data-view="exec" role="menuitem">
+                <span class="icon-slot" data-icon="terminal" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Procedure EXEC Generator</div>
+                  <div class="dd-desc">Params, OUT/REFCURSOR &amp; DDL parser</div>
+                </div>
+              </button>
+              <button class="sa-popup-item" data-view="bulk" role="menuitem">
+                <span class="icon-slot" data-icon="layers" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Bulk &amp; Dynamic EXEC</div>
+                  <div class="dd-desc">CSV/Excel batch &amp; sp_executesql</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="sa-group" data-group-box="beautifier">
+            <button class="qa-btn qa-popup-trigger" id="qaOpenBeautifier" data-group="beautifier" aria-label="SQL / JSON / XML Beautifier" aria-haspopup="true" aria-expanded="false">
+              <span class="icon-slot" data-icon="sparkles" data-size="14"></span>
+              <span>Beautifier</span>
+              <span class="icon-slot qa-caret" data-icon="chevronDown" data-size="12"></span>
+            </button>
+            <div class="sa-popup" role="menu">
+              <button class="sa-popup-item" data-view="beautifier" data-beautify-tab="sql" role="menuitem">
+                <span class="icon-slot" data-icon="sparkles" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Query Beautifier</div>
+                  <div class="dd-desc">Format &amp; single-line SQL / PL-SQL</div>
+                </div>
+              </button>
+              <button class="sa-popup-item" data-view="beautifier" data-beautify-tab="json" role="menuitem">
+                <span class="icon-slot" data-icon="braces" data-size="14"></span>
+                <div>
+                  <div class="dd-title">JSON Beautifier</div>
+                  <div class="dd-desc">Pretty-print, sort keys &amp; validate JSON</div>
+                </div>
+              </button>
+              <button class="sa-popup-item" data-view="beautifier" data-beautify-tab="xml" role="menuitem">
+                <span class="icon-slot" data-icon="layers" data-size="14"></span>
+                <div>
+                  <div class="dd-title">XML Beautifier</div>
+                  <div class="dd-desc">Indent, minify &amp; validate XML</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="sa-group" data-group-box="compare">
+            <button class="qa-btn" id="qaOpenCompare" data-view="compare" aria-label="Diff Compare">
+              <span class="icon-slot" data-icon="compare" data-size="14"></span>
+              <span>Compare Diff</span>
+            </button>
+            <div class="sa-popup" role="menu">
+              <button class="sa-popup-item" data-view="compare" role="menuitem">
+                <span class="icon-slot" data-icon="compare" data-size="14"></span>
+                <div>
+                  <div class="dd-title">Side-by-Side Diff Compare</div>
+                  <div class="dd-desc">Compare SELECT diff, case &amp; CRLF/LF check</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-dialect-bar" role="group" aria-label="Quick Engine Filter">
+          <button class="sd-btn active" data-sd="all">All</button>
+          <button class="sd-btn" data-sd="sqlserver">SQL Server</button>
+          <button class="sd-btn" data-sd="oracle">Oracle</button>
+        </div>
+
+        <div class="sidebar-workbench">
+          <nav class="nav-section">
+            <div class="nav-label">Workbench</div>
+            <button class="nav-item active" data-view="library">
+              <span class="nav-ico icon-slot" data-icon="library" data-size="15"></span>
+              <span>Query Library</span>
+              <span class="nav-badge" id="navTotalCount">0</span>
+            </button>
+
+            <div class="nav-group">
+              <button class="nav-item" data-view="builder" data-group="builder">
+                <span class="nav-ico icon-slot" data-icon="blocks" data-size="15"></span>
+                <span>Query Builder</span>
+                <span class="nav-badge accent">SQL/ORA</span>
+              </button>
+              <div class="nav-sublist">
+                <button class="nav-subitem" data-view="builder">
+                  <span class="icon-slot" data-icon="blocks" data-size="13"></span>
+                  <span>Visual Builder</span>
+                </button>
+                <button class="nav-subitem" data-view="utilities">
+                  <span class="icon-slot" data-icon="wrench" data-size="13"></span>
+                  <span>Utilities (Formatter &amp; IN-List)</span>
+                </button>
+                <button class="nav-subitem" data-view="cheatsheet">
+                  <span class="icon-slot" data-icon="compare" data-size="13"></span>
+                  <span>SQL vs Oracle Map</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-group">
+              <button class="nav-item" data-view="exec" data-group="exec">
+                <span class="nav-ico icon-slot" data-icon="terminal" data-size="15"></span>
+                <span>EXEC Tool</span>
+              </button>
+              <div class="nav-sublist">
+                <button class="nav-subitem" data-view="exec">
+                  <span class="icon-slot" data-icon="terminal" data-size="13"></span>
+                  <span>Procedure EXEC</span>
+                </button>
+                <button class="nav-subitem" data-view="bulk">
+                  <span class="icon-slot" data-icon="layers" data-size="13"></span>
+                  <span>Bulk &amp; Dynamic EXEC</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-group">
+              <button class="nav-item" data-view="beautifier" data-group="beautifier">
+                <span class="nav-ico icon-slot" data-icon="sparkles" data-size="15"></span>
+                <span>Beautifier</span>
+              </button>
+              <div class="nav-sublist">
+                <button class="nav-subitem" data-view="beautifier" data-beautify-tab="sql">
+                  <span class="icon-slot" data-icon="sparkles" data-size="13"></span>
+                  <span>Query Beautifier</span>
+                </button>
+                <button class="nav-subitem" data-view="beautifier" data-beautify-tab="json">
+                  <span class="icon-slot" data-icon="braces" data-size="13"></span>
+                  <span>JSON Beautifier</span>
+                </button>
+                <button class="nav-subitem" data-view="beautifier" data-beautify-tab="xml">
+                  <span class="icon-slot" data-icon="layers" data-size="13"></span>
+                  <span>XML Beautifier</span>
+                </button>
+              </div>
+            </div>
+
+            <button class="nav-item" data-view="compare">
+              <span class="nav-ico icon-slot" data-icon="compare" data-size="15"></span>
+              <span>Diff Compare</span>
+            </button>
+
+            <button class="nav-item" data-view="saved">
+              <span class="nav-ico icon-slot" data-icon="star" data-size="15"></span>
+              <span>Saved &amp; Favorites</span>
+              <span class="nav-badge" id="navFavCount">0</span>
+            </button>
+          </nav>
+
+          <div class="nav-divider"></div>
+        </div>
+
+        <div class="nav-section sidebar-cats-scroll" id="sidebarCategoriesWrap">
+          <div class="nav-label">Query Categories</div>
+          <div id="sidebarCategories" class="category-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="sf-btn" id="sfNewSnippet" aria-label="New Custom Snippet" data-flyout-icon="star" data-flyout-title="New Custom Snippet" data-flyout-desc="Save reusable SQL or Oracle snippets locally">
+            <span class="icon-slot" data-icon="star" data-size="14"></span>
+            <span>New Snippet</span>
+          </button>
+          <button class="sf-btn" id="sfFormatSql" aria-label="Format SQL & IN-List" data-flyout-icon="sparkles" data-flyout-title="Format SQL &amp; Utilities" data-flyout-desc="Quick SQL formatter &amp; Oracle IN-list splitter">
+            <span class="icon-slot" data-icon="sparkles" data-size="14"></span>
+            <span>Format SQL</span>
+          </button>
+        </div>
+      </aside>
+
+      <div id="sidebarIconFlyout" class="sidebar-icon-flyout hidden" role="tooltip"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- VIEW 1: QUERY LIBRARY -->
+        <section id="view-library" class="view active">
+          <!-- Workspace Hero Banner -->
+          <div class="odoo-hero" id="odooHero">
+            <button id="dismissHeroBtn" class="odoo-hero-close" title="Hide banner">✕</button>
+            <h1 class="odoo-hero-title">All your SQL &amp; Oracle queries on <span class="odoo-brush">one workbench.</span></h1>
+            <p class="odoo-hero-sub">Simple, fast, and <span class="odoo-teal-underline">ready to execute!</span></p>
+            <div class="odoo-hero-actions">
+              <button class="odoo-btn-plum" id="heroStartBuilder">Open Query Builder</button>
+              <button class="odoo-btn-soft" id="heroLaunchExec">Launch EXEC Generator</button>
+            </div>
+            <div class="odoo-announce-pill">
+              <span class="dot dot-sql"></span>
+              <span id="heroQueryStats">165 Ready Queries &bull; SQL Server &amp; Oracle</span>
+              <button class="odoo-announce-link" id="heroBulkLink">Bulk EXEC &rarr;</button>
+            </div>
+          </div>
+
+          <div class="view-header">
+            <div>
+              <h1>Ready-to-Use Query Library</h1>
+              <p class="muted">Production-grade SQL Server (T-SQL) and Oracle (PL/SQL) queries with live parameter customization and one-click copy.</p>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" id="dialectFilter">
+                <button class="seg-btn active" data-dialect="all">All</button>
+                <button class="seg-btn" data-dialect="sqlserver">SQL Server</button>
+                <button class="seg-btn" data-dialect="oracle">Oracle</button>
+              </div>
+              <select id="tagFilter" class="select-input" aria-label="Filter by tag">
+                <option value="all">All Roles / Tags</option>
+                <option value="dev">Developer</option>
+                <option value="dba">DBA &amp; Ops</option>
+                <option value="tuning">Performance &amp; AWR</option>
+                <option value="dml">DML &amp; ETL</option>
+                <option value="sp">Stored Procs</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="library-layout">
+            <!-- Query List -->
+            <div class="query-list-pane">
+              <div class="list-search-box">
+                <div class="global-search-wrap">
+                  <span class="search-icon icon-slot" data-icon="search" data-size="14" aria-hidden="true"></span>
+                  <input
+                    id="globalSearch"
+                    type="search"
+                    placeholder="Search queries, EXEC..."
+                    autocomplete="off"
+                  />
+                  <kbd class="kbd-hint">Ctrl+K</kbd>
+                </div>
+              </div>
+              <div class="list-toolbar">
+                <span id="filteredSummary" class="muted small">Showing 0 queries</span>
+                <button id="clearFiltersBtn" class="btn btn-ghost btn-xs hidden">Reset Filters</button>
+              </div>
+              <div id="queryList" class="query-cards"></div>
+            </div>
+
+            <!-- Active Query Inspector -->
+            <div class="query-detail-pane" id="queryDetailPane">
+              <div class="empty-detail" id="queryEmptyState">
+                <div class="empty-icon icon-slot" data-icon="search" data-size="34"></div>
+                <h3>Select a query to inspect</h3>
+                <p class="muted">Click any query on the left to view syntax-highlighted code, customize placeholders, compare SQL Server vs Oracle equivalents, or copy.</p>
+              </div>
+
+              <div id="queryDetailContent" class="hidden">
+                <div class="detail-header">
+                  <div>
+                    <div class="badge-row" id="detailBadges"></div>
+                    <h2 id="detailTitle"></h2>
+                    <p id="detailDesc" class="muted"></p>
+                  </div>
+                  <div class="detail-actions">
+                    <button id="detailFavBtn" class="btn btn-ghost btn-sm" title="Favorite query">Save</button>
+                    <button id="detailOpenInExecBtn" class="btn btn-secondary btn-sm hidden">Open in EXEC Tool</button>
+                    <button id="detailCopyBtn" class="btn btn-primary btn-sm"><span class="icon-slot" data-icon="copy" data-size="14"></span> <span>Copy Query</span></button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Placeholder Replacer -->
+                <div id="detailParamsBox" class="params-box hidden">
+                  <div class="params-box-header">
+                    <span class="code-meta"><span class="icon-slot" data-icon="sliders" data-size="14"></span> Live Parameter Customizer</span>
+                    <button id="resetParamsBtn" class="btn btn-ghost btn-xs">Reset Defaults</button>
+                  </div>
+                  <div id="detailParamsGrid" class="params-grid"></div>
+                </div>
+
+                <!-- Code Block -->
+                <div class="code-card">
+                  <div class="code-card-header">
+                    <div class="code-meta">
+                      <span id="detailDialectDot" class="code-dialect-dot sql"></span>
+                      <span id="detailCodeLang" class="code-lang-label">SQL</span>
+                      <span id="detailLineCount" class="small muted"></span>
+                    </div>
+                    <div class="code-card-tools">
+                      <button id="detailWrapBtn" class="btn btn-ghost btn-xs">Wrap</button>
+                      <button id="detailFormatBtn" class="btn btn-ghost btn-xs">Format</button>
+                      <button id="detailDownloadBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                      <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="detailCodeOutput" data-expand-title="Query Preview" title="Expand code"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                    </div>
+                  </div>
+                  <pre class="code-pre" id="detailCodePre"><code id="detailCodeOutput"></code></pre>
+                </div>
+
+                <!-- Pro Tip / Notes -->
+                <div id="detailTipBox" class="tip-box hidden">
+                  <strong class="code-meta"><span class="icon-slot" data-icon="info" data-size="14"></span> Engineering Note:</strong>
+                  <span id="detailTipText"></span>
+                </div>
+
+                <!-- Counterpart Equivalent -->
+                <div id="detailCounterpartBox" class="counterpart-box hidden">
+                  <div class="counterpart-header">
+                    <span class="code-meta"><span class="icon-slot" data-icon="compare" data-size="14"></span> Equivalent in <strong id="counterpartDialectName"></strong></span>
+                    <button id="jumpCounterpartBtn" class="btn btn-ghost btn-xs">Open Full Query →</button>
+                  </div>
+                  <pre class="code-pre compact"><code id="counterpartCode"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: EXEC QUERY GENERATOR -->
+        <section id="view-exec" class="view">
+          <div class="context-subbar" aria-label="EXEC Tool Sub-Menu">
+            <button class="ctx-tab active" data-view="exec">
+              <span class="icon-slot" data-icon="terminal" data-size="14"></span>
+              <span>Procedure EXEC Generator</span>
+            </button>
+            <button class="ctx-tab" data-view="bulk">
+              <span class="icon-slot" data-icon="layers" data-size="14"></span>
+              <span>Bulk &amp; Dynamic EXEC</span>
+            </button>
+          </div>
+          <div class="view-header">
+            <div>
+              <h1>EXEC Query Generator (SQL Server &amp; Oracle)</h1>
+              <p class="muted">Build parameterized <code>EXEC</code> / PL-SQL anonymous blocks, declare <code>OUTPUT</code> / <code>OUT</code> / <code>SYS_REFCURSOR</code> variables, or auto-parse any DDL signature.</p>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" id="execDialectSwitch">
+                <button class="seg-btn active" data-exec-dialect="sqlserver">SQL Server (T-SQL)</button>
+                <button class="seg-btn" data-exec-dialect="oracle">Oracle (PL/SQL)</button>
+                <button class="seg-btn" data-exec-dialect="both">Side-by-Side</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DDL Signature Auto-Parser Drawer -->
+          <div class="card parser-card">
+            <div class="card-header-row">
+              <div>
+                <strong class="code-meta"><span class="icon-slot" data-icon="bolt" data-size="14"></span> Paste Stored Procedure / Package DDL to Auto-Populate Parameters</strong>
+                <span class="muted small">Supports T-SQL <code>CREATE/ALTER PROC</code> and Oracle <code>PROCEDURE/FUNCTION</code> headers</span>
+              </div>
+              <div class="btn-group">
+                <button id="loadSampleSqlProc" class="btn btn-ghost btn-xs">Sample SQL Proc</button>
+                <button id="loadSampleOracleProc" class="btn btn-ghost btn-xs">Sample Oracle Proc</button>
+                <button id="clearDdlBtn" class="btn btn-ghost btn-xs">Clear</button>
+                <button id="toggleParserBtn" class="btn btn-secondary btn-xs">Hide / Show Parser</button>
+              </div>
+            </div>
+            <div id="ddlParserBody" class="parser-body">
+              <textarea id="ddlInput" rows="4" spellcheck="false" placeholder="Paste CREATE PROCEDURE Schema_Name.Stored_Procedure_Name ( @Param_1 INT, @Param_2 VARCHAR(50) = 'VALUE', @Out_Param VARCHAR(200) OUTPUT ) or Oracle PROCEDURE Stored_Procedure_Name(p_param_1 IN NUMBER, p_out_cursor OUT SYS_REFCURSOR)..."></textarea>
+              <div class="parser-actions">
+                <button id="parseDdlBtn" class="btn btn-primary btn-sm">Parse DDL → Build EXEC</button>
+                <span id="parseStatus" class="muted small"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exec-grid">
+            <!-- Left: Builder Controls -->
+            <div class="card exec-builder-card">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="execSchema">Schema / Package</label>
+                  <input id="execSchema" type="text" value="" placeholder="Schema_Name (optional)" />
+                </div>
+                <div class="form-group">
+                  <label for="execProcName">Procedure / Function Name</label>
+                  <input id="execProcName" type="text" value="" placeholder="Stored_Procedure_Name" />
+                </div>
+              </div>
+
+              <div class="exec-options-grid">
+                <label class="checkbox-pill"><input type="checkbox" id="optNamedParams" checked /> Named Parameters</label>
+                <label class="checkbox-pill"><input type="checkbox" id="optDeclareOutputs" checked /> Declare OUT Variables</label>
+                <label class="checkbox-pill"><input type="checkbox" id="optReturnCode" /> Capture Return Value</label>
+                <label class="checkbox-pill"><input type="checkbox" id="optSafeTran" /> Wrap in Rollback Test</label>
+                <label class="checkbox-pill"><input type="checkbox" id="optPerfStats" /> Include Timing / IO Stats</label>
+                <label class="checkbox-pill"><input type="checkbox" id="optMultiline" checked /> Multi-line Format</label>
+              </div>
+
+              <div id="oracleExecModeRow" class="oracle-mode-row hidden">
+                <span class="small muted">Oracle Output Style:</span>
+                <label class="radio-pill"><input type="radio" name="oracleStyle" value="plsql" checked /> <code>BEGIN ... END; /</code></label>
+                <label class="radio-pill"><input type="radio" name="oracleStyle" value="sqlplus" /> <code>EXEC / EXECUTE</code> (SQL*Plus)</label>
+                <label class="radio-pill"><input type="radio" name="oracleStyle" value="function" /> <code>SELECT fn(...) FROM DUAL</code></label>
+              </div>
+
+              <div class="params-section-header">
+                <h3>Parameters</h3>
+                <div class="btn-group">
+                  <button id="addParamBtn" class="btn btn-secondary btn-xs">+ Add Parameter</button>
+                  <button id="clearParamsBtn" class="btn btn-ghost btn-xs">Clear</button>
+                </div>
+              </div>
+
+              <div id="execParamsList" class="exec-params-list"></div>
+            </div>
+
+            <!-- Right: Generated EXEC Output -->
+            <div class="exec-output-stack">
+              <div class="card code-card" id="execPrimaryCard">
+                <div class="code-card-header">
+                  <span id="execOutTitle1" class="code-lang-label">SQL Server EXEC Script</span>
+                  <div class="btn-group">
+                    <button id="saveExecSnippetBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="star" data-size="12"></span> Save</button>
+                    <button id="downloadExecBtn1" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="copyExecBtn1" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="execOutput1" data-expand-title="EXEC Script" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre exec-pre"><code id="execOutput1"></code></pre>
+              </div>
+
+              <div class="card code-card hidden" id="execSecondaryCard">
+                <div class="code-card-header">
+                  <span id="execOutTitle2" class="code-lang-label">Oracle PL/SQL EXEC Script</span>
+                  <div class="btn-group">
+                    <button id="downloadExecBtn2" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="copyExecBtn2" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="execOutput2" data-expand-title="Oracle PL/SQL EXEC Script" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre exec-pre"><code id="execOutput2"></code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: BULK & DYNAMIC EXEC -->
+        <section id="view-bulk" class="view">
+          <div class="context-subbar" aria-label="EXEC Tool Sub-Menu">
+            <button class="ctx-tab" data-view="exec">
+              <span class="icon-slot" data-icon="terminal" data-size="14"></span>
+              <span>Procedure EXEC Generator</span>
+            </button>
+            <button class="ctx-tab active" data-view="bulk">
+              <span class="icon-slot" data-icon="layers" data-size="14"></span>
+              <span>Bulk &amp; Dynamic EXEC</span>
+            </button>
+          </div>
+          <div class="view-header">
+            <div>
+              <h1>Bulk Batch EXEC &amp; Dynamic SQL Generator</h1>
+              <p class="muted">Convert Excel/CSV rows into batch <code>EXEC</code> scripts or wrap parameterized queries into <code>sp_executesql</code> / <code>EXECUTE IMMEDIATE</code>.</p>
+            </div>
+            <div class="segmented" id="bulkSubTabs">
+              <button class="seg-btn active" data-bulk-tab="batch">Bulk Rows → EXEC</button>
+              <button class="seg-btn" data-bulk-tab="dynamic">Dynamic SQL EXEC</button>
+            </div>
+          </div>
+
+          <!-- Subtab A: Bulk Batch EXEC -->
+          <div id="bulkTabBatch" class="bulk-panel active">
+            <div class="two-col-grid">
+              <div class="card">
+                <div class="card-header-row">
+                  <strong>1. Target &amp; Input Rows (CSV, Tab, or Excel)</strong>
+                  <div class="btn-group">
+                    <label class="checkbox-pill" title="Enable Excel (.xlsx / .xls / .csv) sheet upload using Row 1 headings as parameters">
+                      <input type="checkbox" id="bulkUseExcelToggle" /> Excel Upload Mode
+                    </label>
+                    <button id="loadBulkSampleBtn" class="btn btn-ghost btn-xs">Load Sample Data</button>
+                    <button id="clearBulkBtn" class="btn btn-ghost btn-xs">Clear</button>
+                  </div>
+                </div>
+                <div id="bulkExcelZone" class="bulk-excel-zone hidden">
+                  <div class="card-header-row" style="margin-bottom:0.35rem;">
+                    <span class="code-meta"><span class="icon-slot" data-icon="table" data-size="14"></span> <strong>Excel / CSV Sheet Upload</strong> <span class="small muted">(Row 1 = Headings / Parameters)</span></span>
+                    <div class="btn-group">
+                      <button id="bulkPickExcelBtn" type="button" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="upload" data-size="12"></span> Upload Excel / CSV</button>
+                      <input id="bulkExcelFileInput" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" class="hidden" />
+                      <button id="bulkUseHeadersBtn" type="button" class="btn btn-secondary btn-xs hidden">Sync Headings → Params</button>
+                    </div>
+                  </div>
+                  <div id="bulkExcelStatus" class="small muted">Upload an <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file with parameter names in Row 1 and values below.</div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="bulkDialect">Target Dialect</label>
+                    <select id="bulkDialect" class="select-input">
+                      <option value="sqlserver">SQL Server (EXEC)</option>
+                      <option value="oracle_exec">Oracle SQL*Plus (EXEC)</option>
+                      <option value="oracle_block">Oracle PL/SQL (BEGIN...END)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bulkProc">Procedure Name</label>
+                    <input id="bulkProc" type="text" value="" placeholder="Stored_Procedure_Name" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:0.65rem;">
+                  <div class="params-section-header" style="margin-bottom:0.35rem;">
+                    <label style="margin:0;">Param Names <span class="small muted">(add separately with <code>+</code> or upload list)</span></label>
+                    <div class="btn-group">
+                      <button id="bulkAddParamBtn" type="button" class="btn btn-secondary btn-xs" title="Add separate parameter name">+ Add Param</button>
+                      <button id="bulkImportParamsBtn" type="button" class="btn btn-ghost btn-xs" title="Upload parameter names (.txt / .csv)">Upload Params</button>
+                      <input id="bulkParamFileInput" type="file" accept=".txt,.csv" class="hidden" />
+                    </div>
+                  </div>
+                  <div id="bulkParamList" class="bulk-param-list"></div>
+                  <input id="bulkParamNames" type="hidden" value="" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="bulkBatchSize">Batch Separator Every N Rows</label>
+                    <input id="bulkBatchSize" type="number" min="0" value="50" />
+                  </div>
+                  <div class="form-group">
+                    <label class="checkbox-label"><input type="checkbox" id="bulkFirstRowHeader" checked /> First row is header</label>
+                    <label class="checkbox-label"><input type="checkbox" id="bulkWrapTran" /> Wrap in Transaction</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="bulkRawData">Paste CSV / Tabular Data</label>
+                  <textarea id="bulkRawData" rows="9" spellcheck="false" placeholder="Col_1,Col_2,Col_3&#10;1001,ACTIVE,Example note&#10;1002,HOLD,Sample check&#10;1003,CLOSED,NULL"></textarea>
+                </div>
+                <button id="generateBulkBtn" class="btn btn-primary btn-sm"><span class="icon-slot" data-icon="bolt" data-size="14"></span> Generate Batch EXEC Script</button>
+              </div>
+
+              <div class="card code-card">
+                <div class="code-card-header">
+                  <span id="bulkResultStats" class="code-lang-label">Generated Batch Script</span>
+                  <div class="btn-group">
+                    <button id="downloadBulkBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="copyBulkBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy All</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="bulkOutput" data-expand-title="Generated Batch EXEC Script" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre tall-pre"><code id="bulkOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab B: Dynamic SQL EXEC -->
+          <div id="bulkTabDynamic" class="bulk-panel hidden">
+            <div class="two-col-grid">
+              <div class="card">
+                <div class="card-header-row">
+                  <strong>1. Paste Parameterized SQL Query</strong>
+                  <div class="btn-group">
+                    <button id="loadDynSampleBtn" class="btn btn-ghost btn-xs">Load Sample</button>
+                    <button id="clearDynBtn" class="btn btn-ghost btn-xs">Clear</button>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="dynDialect">Generate For</label>
+                    <select id="dynDialect" class="select-input">
+                      <option value="sqlserver">SQL Server (EXEC sp_executesql)</option>
+                      <option value="oracle">Oracle (EXECUTE IMMEDIATE ... USING)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button id="detectDynParamsBtn" class="btn btn-secondary btn-sm">Detect @Params / :Binds</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="dynSqlInput">SQL Statement (use <code>@Param</code> or <code>:Param</code>)</label>
+                  <textarea id="dynSqlInput" rows="7" spellcheck="false" placeholder="SELECT Column_1, Column_2 FROM Schema_Name.Table_Name WHERE Key_Column = @Param_1;">SELECT Column_1, Column_2, Status, Created_At
+FROM Schema_Name.Table_Name
+WHERE Group_Code = @Param_1
+  AND Status = @Param_2
+  AND Min_Score >= @Param_3;</textarea>
+                </div>
+                <div class="params-section-header">
+                  <h3>Detected Bind Variables</h3>
+                </div>
+                <div id="dynParamsGrid" class="dyn-params-grid"></div>
+              </div>
+
+              <div class="card code-card">
+                <div class="code-card-header">
+                  <span class="code-lang-label">Dynamic EXEC Output</span>
+                  <div class="btn-group">
+                    <button id="copyDynBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="dynOutput" data-expand-title="Dynamic EXEC Output" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre tall-pre"><code id="dynOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: UTILITIES -->
+        <section id="view-utilities" class="view">
+          <div class="context-subbar" aria-label="Query Builder Sub-Menu">
+            <button class="ctx-tab" data-view="builder">
+              <span class="icon-slot" data-icon="blocks" data-size="14"></span>
+              <span>Visual Query Builder</span>
+            </button>
+            <button class="ctx-tab active" data-view="utilities">
+              <span class="icon-slot" data-icon="wrench" data-size="14"></span>
+              <span>Utilities (Formatter &amp; IN-List)</span>
+            </button>
+            <button class="ctx-tab" data-view="cheatsheet">
+              <span class="icon-slot" data-icon="compare" data-size="14"></span>
+              <span>SQL vs Oracle Map</span>
+            </button>
+          </div>
+          <div class="view-header">
+            <div>
+              <h1>SQL &amp; Oracle Developer Utilities</h1>
+              <p class="muted">Convert ID lists into Oracle-safe 1000-item <code>IN (...)</code> clauses, format messy SQL, or escape strings.</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- List to IN Clause -->
+            <div class="card">
+              <div class="card-header-row">
+                <strong class="code-meta"><span class="icon-slot" data-icon="layers" data-size="14"></span> List → SQL / Oracle IN-Clause &amp; Values Table</strong>
+                <div class="btn-group">
+                  <button id="loadListSampleBtn" class="btn btn-ghost btn-xs">Sample IDs</button>
+                  <button id="clearListBtn" class="btn btn-ghost btn-xs">Clear</button>
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="inColumnName">Column Name</label>
+                  <input id="inColumnName" type="text" value="" placeholder="Column_Name" />
+                </div>
+                <div class="form-group">
+                  <label for="inQuoteMode">Value Type</label>
+                  <select id="inQuoteMode" class="select-input">
+                    <option value="string">Quoted Strings ('A','B')</option>
+                    <option value="nvarchar">Unicode (N'A',N'B')</option>
+                    <option value="number">Numbers (101,102)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inChunkSize">Oracle 1000-Limit Split</label>
+                  <select id="inChunkSize" class="select-input">
+                    <option value="1000">Split every 1000 (Oracle Safe)</option>
+                    <option value="500">Split every 500</option>
+                    <option value="0">No Split (Single IN)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="exec-options-grid">
+                <label class="checkbox-pill"><input type="checkbox" id="inDedupe" checked /> Remove Duplicates</label>
+                <label class="checkbox-pill"><input type="checkbox" id="inTrim" checked /> Trim Whitespace</label>
+                <label class="checkbox-pill"><input type="checkbox" id="inValuesCte" /> Generate VALUES / UNION ALL Table</label>
+              </div>
+              <div class="form-group">
+                <label for="inRawInput">Paste Lines / Comma-Separated Values</label>
+                <textarea id="inRawInput" rows="6" placeholder="VALUE_1&#10;VALUE_2&#10;VALUE_3"></textarea>
+              </div>
+              <div class="code-card">
+                <div class="code-card-header">
+                  <span id="inCountLabel" class="code-lang-label">0 unique items</span>
+                  <div class="btn-group">
+                    <button id="copyInBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy Output</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="inOutput" data-expand-title="IN-Clause Output" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre"><code id="inOutput"></code></pre>
+              </div>
+            </div>
+
+            <!-- SQL Formatter / Minifier -->
+            <div class="card">
+              <div class="card-header-row">
+                <strong class="code-meta"><span class="icon-slot" data-icon="sparkles" data-size="14"></span> SQL &amp; PL/SQL Formatter / Beautifier</strong>
+                <div class="btn-group">
+                  <button id="formatSqlBtn" class="btn btn-primary btn-xs">Beautify</button>
+                  <button id="minifySqlBtn" class="btn btn-secondary btn-xs">Single-Line</button>
+                  <button id="copyFmtBtn" class="btn btn-ghost btn-xs">Copy</button>
+                  <button id="clearFmtBtn" class="btn btn-ghost btn-xs">Clear</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fmtInput">Paste Raw SQL / PL-SQL</label>
+                <textarea id="fmtInput" rows="7" spellcheck="false" placeholder="select t.Column_1, t.Column_2, j.Column_3 from Schema_Name.Table_Name t inner join Schema_Name.Join_Table_Name j on j.Key_Column = t.Key_Column where t.Status = 'ACTIVE' order by t.Column_1 desc"></textarea>
+              </div>
+              <div class="code-card">
+                <div class="code-card-header">
+                  <span class="code-lang-label">Formatted Output</span>
+                  <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="fmtOutput" data-expand-title="Formatted SQL Output" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                </div>
+                <pre class="code-pre"><code id="fmtOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: CHEAT SHEET -->
+        <section id="view-cheatsheet" class="view">
+          <div class="context-subbar" aria-label="Query Builder Sub-Menu">
+            <button class="ctx-tab" data-view="builder">
+              <span class="icon-slot" data-icon="blocks" data-size="14"></span>
+              <span>Visual Query Builder</span>
+            </button>
+            <button class="ctx-tab" data-view="utilities">
+              <span class="icon-slot" data-icon="wrench" data-size="14"></span>
+              <span>Utilities (Formatter &amp; IN-List)</span>
+            </button>
+            <button class="ctx-tab active" data-view="cheatsheet">
+              <span class="icon-slot" data-icon="compare" data-size="14"></span>
+              <span>SQL vs Oracle Map</span>
+            </button>
+          </div>
+          <div class="view-header">
+            <div>
+              <h1>SQL Server vs Oracle Syntax &amp; Function Map</h1>
+              <p class="muted">Instant side-by-side reference when translating queries, procedures, dates, strings, and system views between T-SQL and Oracle.</p>
+            </div>
+            <input id="cheatSearch" type="search" class="select-input" placeholder="Filter comparison table..." />
+          </div>
+          <div class="card table-card">
+            <table class="cheat-table">
+              <thead>
+                <tr>
+                  <th>Concept / Task</th>
+                  <th>SQL Server (T-SQL)</th>
+                  <th>Oracle (SQL / PL-SQL)</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="cheatTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SAVED & FAVORITES -->
+        <section id="view-saved" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Saved Queries &amp; Custom Snippets</h1>
+              <p class="muted">Starred library queries and custom EXEC scripts stored locally in your browser.</p>
+            </div>
+            <div class="header-actions">
+              <button id="newSnippetBtn" class="btn btn-primary btn-sm">+ New Custom Snippet</button>
+              <button id="importSavedBtn" class="btn btn-secondary btn-sm"><span class="icon-slot" data-icon="upload" data-size="13"></span> Import JSON</button>
+              <input id="importSavedFile" type="file" accept=".json,application/json" class="hidden" />
+              <button id="exportSavedBtn" class="btn btn-secondary btn-sm"><span class="icon-slot" data-icon="download" data-size="13"></span> Export JSON</button>
+            </div>
+          </div>
+
+          <div id="newSnippetModal" class="card hidden" style="margin-bottom: 1rem;">
+            <div class="card-header-row">
+              <strong>Create Custom Query / EXEC Snippet</strong>
+              <button id="closeSnippetModal" class="btn btn-ghost btn-xs">✕</button>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="snipTitle">Title</label>
+                <input id="snipTitle" type="text" placeholder="e.g., Query_Title or Stored_Procedure_Name" />
+              </div>
+              <div class="form-group">
+                <label for="snipDialect">Dialect</label>
+                <select id="snipDialect" class="select-input">
+                  <option value="sqlserver">SQL Server</option>
+                  <option value="oracle">Oracle</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="snipCode">SQL / EXEC Code</label>
+              <textarea id="snipCode" rows="5" placeholder="SELECT Column_1, Column_2 FROM Schema_Name.Table_Name;"></textarea>
+            </div>
+            <button id="saveCustomSnippetBtn" class="btn btn-primary btn-sm">Save Snippet</button>
+          </div>
+
+          <div id="savedList" class="saved-grid"></div>
+        </section>
+
+        <!-- VIEW 7: VISUAL QUERY BUILDER (SQL SERVER & ORACLE) -->
+        <section id="view-builder" class="view">
+          <div class="context-subbar" aria-label="Query Builder Sub-Menu">
+            <button class="ctx-tab active" data-view="builder">
+              <span class="icon-slot" data-icon="blocks" data-size="14"></span>
+              <span>Visual Query Builder</span>
+            </button>
+            <button class="ctx-tab" data-view="utilities">
+              <span class="icon-slot" data-icon="wrench" data-size="14"></span>
+              <span>Utilities (Formatter &amp; IN-List)</span>
+            </button>
+            <button class="ctx-tab" data-view="cheatsheet">
+              <span class="icon-slot" data-icon="compare" data-size="14"></span>
+              <span>SQL vs Oracle Map</span>
+            </button>
+          </div>
+          <div class="view-header">
+            <div>
+              <h1>Visual Query Builder (SQL Server &amp; Oracle)</h1>
+              <p class="muted">Build <code>SELECT</code> (Joins, <code>DISTINCT</code>, <code>GROUP BY</code> / <code>ROLLUP</code> / <code>CUBE</code> / <code>GROUPING SETS</code>, <code>ORDER BY</code> / <code>NULLS FIRST|LAST</code>), <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, Migration/Copy &amp; Temp Table scripts.</p>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" id="qbDialectSwitch">
+                <button class="seg-btn" data-qb-dialect="sqlserver">SQL Server</button>
+                <button class="seg-btn" data-qb-dialect="oracle">Oracle</button>
+                <button class="seg-btn active" data-qb-dialect="both">Both Side-by-Side</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operation & Presets Bar -->
+          <div class="card qb-toolbar-card">
+            <div class="card-header-row" style="margin-bottom:0.4rem;">
+              <div class="segmented" id="qbOperationSwitch">
+                <button class="seg-btn active" data-qb-op="SELECT">SELECT</button>
+                <button class="seg-btn" data-qb-op="INSERT">INSERT</button>
+                <button class="seg-btn" data-qb-op="UPDATE">UPDATE</button>
+                <button class="seg-btn" data-qb-op="DELETE">DELETE</button>
+                <button class="seg-btn" data-qb-op="MIGRATION">MIGRATION / COPY</button>
+                <button class="seg-btn" data-qb-op="TEMPTABLE">TEMP TABLE</button>
+              </div>
+              <div class="btn-group">
+                <span class="small muted" style="align-self:center;">Presets:</span>
+                <button class="btn btn-ghost btn-xs qb-preset-btn" data-preset="select_join_group">Join + ROLLUP</button>
+                <button class="btn btn-ghost btn-xs qb-preset-btn" data-preset="update_join">Update via Join</button>
+                <button class="btn btn-ghost btn-xs qb-preset-btn" data-preset="migration_merge">Migration Merge</button>
+                <button class="btn btn-ghost btn-xs qb-preset-btn" data-preset="temptable_stage">Temp Table Stage</button>
+                <button id="qbClearBtn" class="btn btn-ghost btn-xs">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exec-grid">
+            <!-- Left: Builder Form -->
+            <div class="qb-controls-stack">
+              <!-- Target Table & Options -->
+              <div class="card">
+                <div class="card-header-row">
+                  <strong id="qbTableSectionTitle">1. Table &amp; Query Options</strong>
+                  <button id="qbToggleSchemaBtn" class="btn btn-secondary btn-xs" title="Define table columns from CREATE TABLE DDL or shorthand for live column suggestions">
+                    <span class="icon-slot" data-icon="table" data-size="12"></span> Table Schema
+                    <span id="qbSchemaBadge" class="badge badge-tag" style="margin-left:4px;">0</span>
+                  </button>
+                </div>
+
+                <div id="qbSchemaDrawer" class="qb-schema-drawer hidden">
+                  <div class="card-header-row" style="margin-bottom:0.4rem;">
+                    <span class="small muted">Paste complete <code>CREATE TABLE</code> script(s) (SQL Server or Oracle) for live Table &amp; Column suggestions:</span>
+                    <div class="btn-group">
+                      <button id="qbApplySchemaBtn" class="btn btn-primary btn-xs">Apply Script</button>
+                      <button id="qbClearSchemaBtn" class="btn btn-ghost btn-xs">Clear</button>
+                    </div>
+                  </div>
+                  <textarea id="qbSchemaInput" rows="5" spellcheck="false" placeholder="Paste your CREATE TABLE Schema_Name.Table_Name ( Column_1 INT, Column_2 VARCHAR(100), ... ); script here..."></textarea>
+                  <div id="qbSchemaValidation" class="qb-schema-validation hidden" role="alert"></div>
+                  <div id="qbSchemaStatus" class="small muted" style="margin-top:0.35rem;"></div>
+                </div>
+
+                <div class="form-row-3" id="qbMainTableRow">
+                  <div class="form-group">
+                    <label for="qbSchema">Schema</label>
+                    <input id="qbSchema" type="text" value="" placeholder="Schema_Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="qbTableName">Table Name</label>
+                    <input id="qbTableName" type="text" value="" data-ac="table" list="qbTableSuggestionsList" autocomplete="off" placeholder="Table_Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="qbTableAlias">Alias</label>
+                    <input id="qbTableAlias" type="text" value="" placeholder="t" />
+                  </div>
+                </div>
+
+                <!-- SELECT Limit & Distinct -->
+                <div id="qbSelectOptions" class="qb-subpanel">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label class="checkbox-pill" style="margin-top:18px;">
+                        <input type="checkbox" id="qbDistinct" /> <strong>DISTINCT</strong> Rows
+                      </label>
+                    </div>
+                    <div class="form-group">
+                      <label for="qbLimitMode">Top / Pagination Mode</label>
+                      <select id="qbLimitMode" class="select-input">
+                        <option value="NONE">All Rows (No Limit)</option>
+                        <option value="TOP">TOP (N) / FETCH FIRST N</option>
+                        <option value="TOP_PERCENT">TOP (N) PERCENT</option>
+                        <option value="TOP_TIES">WITH TIES</option>
+                        <option value="OFFSET_FETCH">OFFSET / FETCH Pagination</option>
+                        <option value="ROWNUM">Oracle ROWNUM &lt;= N</option>
+                      </select>
+                    </div>
+                    <div class="form-group" id="qbLimitNumbersWrap">
+                      <label for="qbLimitCount">Row Limit / Offset</label>
+                      <div style="display:flex; gap:6px;">
+                        <input id="qbLimitCount" type="number" min="1" value="50" title="Row limit" />
+                        <input id="qbOffsetCount" type="number" min="0" value="0" title="Offset rows" placeholder="Offset" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- INSERT Options -->
+                <div id="qbInsertOptions" class="qb-subpanel hidden">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="qbInsertMode">Insert Style</label>
+                      <select id="qbInsertMode" class="select-input">
+                        <option value="VALUES">Single INSERT VALUES</option>
+                        <option value="MULTI_VALUES">Multi-Row (VALUES / INSERT ALL)</option>
+                        <option value="SELECT">INSERT INTO ... SELECT FROM</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qbInsertSrcTable">Source Table (if SELECT)</label>
+                      <input id="qbInsertSrcTable" type="text" value="" data-ac="table" list="qbTableSuggestionsList" autocomplete="off" placeholder="Source_Table_Name" />
+                    </div>
+                    <div class="form-group">
+                      <label class="checkbox-pill" style="margin-top:18px;">
+                        <input type="checkbox" id="qbReturnInserted" /> OUTPUT / RETURNING INTO
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MIGRATION Options -->
+                <div id="qbMigrationOptions" class="qb-subpanel hidden">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="qbMigMode">Migration Strategy</label>
+                      <select id="qbMigMode" class="select-input">
+                        <option value="COPY_FULL">Copy Structure + Data (SELECT INTO / CTAS)</option>
+                        <option value="COPY_SCHEMA_ONLY">Copy Structure Only (Empty Clone)</option>
+                        <option value="MERGE_UPSERT">MERGE Upsert Sync</option>
+                        <option value="BATCH_CHUNKED">Chunked Batch Copy Loop</option>
+                        <option value="CROSS_LINK">Linked Server / DBLink Copy</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qbSrcTable">Source Schema.Table</label>
+                      <div style="display:flex; gap:4px;">
+                        <input id="qbSrcSchema" type="text" value="" placeholder="Source_Schema" />
+                        <input id="qbSrcTable" type="text" value="" data-ac="table" list="qbTableSuggestionsList" autocomplete="off" placeholder="Source_Table_Name" />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="qbTgtTable">Target Schema.Table</label>
+                      <div style="display:flex; gap:4px;">
+                        <input id="qbTgtSchema" type="text" value="" placeholder="Target_Schema" />
+                        <input id="qbTgtTable" type="text" value="" data-ac="table" list="qbTableSuggestionsList" autocomplete="off" placeholder="Target_Table_Name" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="qbMigKeyCol">Join / Key Column</label>
+                      <input id="qbMigKeyCol" type="text" value="" data-ac="column" list="qbColSuggestionsList" autocomplete="off" placeholder="Key_Column_Name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qbMigBatchSize">Batch Size</label>
+                      <input id="qbMigBatchSize" type="number" min="100" value="5000" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qbMigLinkName">Linked Server / DBLink Name</label>
+                      <input id="qbMigLinkName" type="text" value="" placeholder="DB_Link_Name" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TEMP TABLE Options -->
+                <div id="qbTempOptions" class="qb-subpanel hidden">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="qbTempType">Temp Table Pattern</label>
+                      <select id="qbTempType" class="select-input">
+                        <option value="LOCAL_TEMP">CREATE + INSERT (#LocalTemp / ORA$PTT)</option>
+                        <option value="SELECT_INTO">Populate Direct (SELECT INTO #Temp / PTT AS)</option>
+                        <option value="GLOBAL_TEMP">Global Temp (##GlobalTemp / GTT)</option>
+                        <option value="TABLE_VAR">Table Variable (@TableVar / BULK COLLECT)</option>
+                        <option value="CTE">CTE Staging (WITH cte / MATERIALIZE)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qbTempName">Temp Table / CTE Name</label>
+                      <input id="qbTempName" type="text" value="" placeholder="Temp_Table_Name" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Columns Section (SELECT / MIGRATION / TEMP) -->
+              <div class="card" id="qbColumnsCard">
+                <div class="params-section-header">
+                  <h3>2. Columns &amp; Aggregates</h3>
+                  <button id="qbAddColBtn" class="btn btn-secondary btn-xs">+ Add Column</button>
+                </div>
+                <div id="qbColSuggestBar" class="qb-suggest-bar"></div>
+                <div id="qbColumnsList" class="qb-rows-list"></div>
+              </div>
+
+              <!-- DML Column=Value Pairs (INSERT / UPDATE / MIGRATION / TEMP Schema) -->
+              <div class="card hidden" id="qbDmlPairsCard">
+                <div class="params-section-header">
+                  <h3 id="qbDmlPairsTitle">2. Column &amp; Value / Type Mapping</h3>
+                  <button id="qbAddPairBtn" class="btn btn-secondary btn-xs">+ Add Field</button>
+                </div>
+                <div id="qbDmlSuggestBar" class="qb-suggest-bar"></div>
+                <div id="qbDmlPairsList" class="qb-rows-list"></div>
+              </div>
+              <datalist id="qbTableSuggestionsList"></datalist>
+              <datalist id="qbColSuggestionsList"></datalist>
+              <div id="qbAutoCompleteMenu" class="qb-autocomplete hidden" role="listbox"></div>
+
+              <!-- Joins Section -->
+              <div class="card" id="qbJoinsCard">
+                <div class="params-section-header">
+                  <h3>3. JOINs (INNER, LEFT, RIGHT, FULL, CROSS, APPLY / LATERAL)</h3>
+                  <button id="qbAddJoinBtn" class="btn btn-secondary btn-xs">+ Add JOIN</button>
+                </div>
+                <div id="qbJoinsList" class="qb-rows-list"></div>
+              </div>
+
+              <!-- WHERE Section -->
+              <div class="card" id="qbWhereCard">
+                <div class="params-section-header">
+                  <h3>4. WHERE Conditions</h3>
+                  <button id="qbAddWhereBtn" class="btn btn-secondary btn-xs">+ Add Filter</button>
+                </div>
+                <div id="qbWhereList" class="qb-rows-list"></div>
+              </div>
+
+              <!-- GROUP BY & HAVING Section -->
+              <div class="card" id="qbGroupCard">
+                <div class="params-section-header">
+                  <h3>5. GROUP BY &amp; HAVING (Standard, ROLLUP, CUBE, GROUPING SETS)</h3>
+                  <label class="checkbox-pill" title="Automatically populate GROUP BY from non-aggregate columns (skipped for direct SELECT *)">
+                    <input type="checkbox" id="qbAutoGroupBy" checked /> Auto from Columns
+                  </label>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label for="qbGroupMode">GROUP BY Mode</label>
+                    <select id="qbGroupMode" class="select-input">
+                      <option value="NONE">None</option>
+                      <option value="STANDARD">Standard GROUP BY</option>
+                      <option value="ROLLUP">GROUP BY ROLLUP (...)</option>
+                      <option value="CUBE">GROUP BY CUBE (...)</option>
+                      <option value="GROUPING_SETS">GROUPING SETS (...)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="qbGroupCols">Group By Columns (comma-sep)</label>
+                    <input id="qbGroupCols" type="text" data-ac="column-list" autocomplete="off" placeholder="t.Column_1, t.Column_2" />
+                  </div>
+                  <div class="form-group">
+                    <label for="qbHaving">HAVING Filter</label>
+                    <input id="qbHaving" type="text" placeholder="COUNT(t.Key_Column) >= 1" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- ORDER BY Section -->
+              <div class="card" id="qbOrderCard">
+                <div class="params-section-header">
+                  <h3>6. ORDER BY (ASC / DESC &amp; NULLS FIRST / LAST)</h3>
+                  <button id="qbAddOrderBtn" class="btn btn-secondary btn-xs">+ Add Sort</button>
+                </div>
+                <div id="qbOrderList" class="qb-rows-list"></div>
+              </div>
+            </div>
+
+            <!-- Right: Live Generated SQL Server & Oracle Output -->
+            <div class="exec-output-stack">
+              <div id="qbSafetyBanner" class="safety-banner hidden">
+                <span class="icon-slot" data-icon="alert" data-size="16"></span>
+                <span>Safety Notice: No WHERE filter or JOIN specified — this statement will affect every row in the table.</span>
+              </div>
+
+              <div class="card code-card" id="qbOutCard1">
+                <div class="code-card-header">
+                  <div class="code-meta">
+                    <span class="code-dialect-dot sql"></span>
+                    <span id="qbOutTitle1" class="code-lang-label">SQL Server (T-SQL)</span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="qbSaveBtn1" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="star" data-size="12"></span> Save</button>
+                    <button id="qbDownloadBtn1" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="qbCopyBtn1" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="qbOutput1" data-expand-title="SQL Server Query" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre exec-pre"><code id="qbOutput1"></code></pre>
+              </div>
+
+              <div class="card code-card" id="qbOutCard2">
+                <div class="code-card-header">
+                  <div class="code-meta">
+                    <span class="code-dialect-dot ora"></span>
+                    <span id="qbOutTitle2" class="code-lang-label">Oracle (SQL / PL-SQL)</span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="qbSaveBtn2" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="star" data-size="12"></span> Save</button>
+                    <button id="qbDownloadBtn2" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="qbCopyBtn2" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="qbOutput2" data-expand-title="Oracle Query" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre exec-pre"><code id="qbOutput2"></code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: BEAUTIFIER STUDIO (SQL / JSON / XML) -->
+        <section id="view-beautifier" class="view">
+          <div class="context-subbar" aria-label="Beautifier Sub-Menu">
+            <button class="ctx-tab active" data-beautify-tab="sql">
+              <span class="icon-slot" data-icon="sparkles" data-size="14"></span>
+              <span>Query Beautifier</span>
+            </button>
+            <button class="ctx-tab" data-beautify-tab="json">
+              <span class="icon-slot" data-icon="braces" data-size="14"></span>
+              <span>JSON Beautifier</span>
+            </button>
+            <button class="ctx-tab" data-beautify-tab="xml">
+              <span class="icon-slot" data-icon="layers" data-size="14"></span>
+              <span>XML Beautifier</span>
+            </button>
+          </div>
+
+          <div class="view-header">
+            <div>
+              <h1>Code &amp; Payload Beautifier</h1>
+              <p class="muted">Format, minify, validate, and syntax-highlight SQL / PL-SQL queries, JSON payloads, and XML documents.</p>
+            </div>
+          </div>
+
+          <!-- Panel 1: SQL Query Beautifier -->
+          <div id="beautifyPanel-sql" class="beautify-panel">
+            <div class="two-col-grid full-height-split">
+              <div class="card beautify-input-card">
+                <div class="card-header-row">
+                  <strong class="code-meta"><span class="icon-slot" data-icon="sparkles" data-size="14"></span> SQL / PL-SQL Input</strong>
+                  <div class="btn-group">
+                    <select id="bSqlIndent" class="select-input" style="min-width:110px;">
+                      <option value="2">2 Spaces</option>
+                      <option value="4">4 Spaces</option>
+                    </select>
+                    <button id="bSqlSampleBtn" class="btn btn-ghost btn-xs">Sample SQL</button>
+                    <button id="bSqlClearBtn" class="btn btn-ghost btn-xs">Clear</button>
+                  </div>
+                </div>
+                <div class="form-group beautify-grow">
+                  <textarea id="bSqlInput" class="beautify-textarea" spellcheck="false" placeholder="Paste SQL / PL-SQL query (e.g. SELECT Column_1, Column_2 FROM Schema_Name.Table_Name)..."></textarea>
+                </div>
+                <div class="btn-group" style="margin-top:0.65rem;">
+                  <button id="bSqlRunBtn" class="btn btn-primary btn-sm">Beautify SQL</button>
+                  <button id="bSqlMinBtn" class="btn btn-secondary btn-sm">Single-Line</button>
+                </div>
+              </div>
+
+              <div class="card code-card beautify-output-card">
+                <div class="code-card-header">
+                  <div class="code-meta">
+                    <span class="code-dialect-dot both"></span>
+                    <span class="code-lang-label">Beautified SQL</span>
+                    <span id="bSqlStatus" class="status-badge"></span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="bSqlDlBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .sql</button>
+                    <button id="bSqlCopyBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="bSqlOutput" data-expand-title="Beautified SQL" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre tall-pre"><code id="bSqlOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: JSON Beautifier -->
+          <div id="beautifyPanel-json" class="beautify-panel hidden">
+            <div class="two-col-grid full-height-split">
+              <div class="card beautify-input-card">
+                <div class="card-header-row">
+                  <strong class="code-meta"><span class="icon-slot" data-icon="braces" data-size="14"></span> JSON Input</strong>
+                  <div class="btn-group">
+                    <select id="bJsonIndent" class="select-input" style="min-width:110px;">
+                      <option value="2">2 Spaces</option>
+                      <option value="4">4 Spaces</option>
+                      <option value="tab">Tab</option>
+                    </select>
+                    <button id="bJsonSampleBtn" class="btn btn-ghost btn-xs">Sample JSON</button>
+                    <button id="bJsonClearBtn" class="btn btn-ghost btn-xs">Clear</button>
+                  </div>
+                </div>
+                <div class="exec-options-grid" style="margin-bottom:0.55rem;">
+                  <label class="checkbox-pill"><input type="checkbox" id="bJsonSortKeys" /> Sort Keys Alphabetically</label>
+                </div>
+                <div class="form-group beautify-grow">
+                  <textarea id="bJsonInput" class="beautify-textarea" spellcheck="false" placeholder="Paste raw or DB-escaped JSON payload..."></textarea>
+                </div>
+                <div class="btn-group" style="margin-top:0.65rem;">
+                  <button id="bJsonRunBtn" class="btn btn-primary btn-sm">Beautify &amp; Validate</button>
+                  <button id="bJsonMinBtn" class="btn btn-secondary btn-sm">Minify</button>
+                </div>
+              </div>
+
+              <div class="card code-card beautify-output-card">
+                <div class="code-card-header">
+                  <div class="code-meta">
+                    <span class="code-dialect-dot sql"></span>
+                    <span class="code-lang-label">Beautified JSON</span>
+                    <span id="bJsonStatus" class="status-badge"></span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="bJsonDlBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .json</button>
+                    <button id="bJsonCopyBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="bJsonOutput" data-expand-title="Beautified JSON" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre tall-pre"><code id="bJsonOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: XML Beautifier -->
+          <div id="beautifyPanel-xml" class="beautify-panel hidden">
+            <div class="two-col-grid full-height-split">
+              <div class="card beautify-input-card">
+                <div class="card-header-row">
+                  <strong class="code-meta"><span class="icon-slot" data-icon="layers" data-size="14"></span> XML Input</strong>
+                  <div class="btn-group">
+                    <select id="bXmlIndent" class="select-input" style="min-width:110px;">
+                      <option value="2">2 Spaces</option>
+                      <option value="4">4 Spaces</option>
+                    </select>
+                    <button id="bXmlSampleBtn" class="btn btn-ghost btn-xs">Sample XML</button>
+                    <button id="bXmlClearBtn" class="btn btn-ghost btn-xs">Clear</button>
+                  </div>
+                </div>
+                <div class="form-group beautify-grow">
+                  <textarea id="bXmlInput" class="beautify-textarea" spellcheck="false" placeholder="Paste raw or single-line XML payload..."></textarea>
+                </div>
+                <div class="btn-group" style="margin-top:0.65rem;">
+                  <button id="bXmlRunBtn" class="btn btn-primary btn-sm">Beautify &amp; Validate</button>
+                  <button id="bXmlMinBtn" class="btn btn-secondary btn-sm">Minify</button>
+                </div>
+              </div>
+
+              <div class="card code-card beautify-output-card">
+                <div class="code-card-header">
+                  <div class="code-meta">
+                    <span class="code-dialect-dot ora"></span>
+                    <span class="code-lang-label">Beautified XML</span>
+                    <span id="bXmlStatus" class="status-badge"></span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="bXmlDlBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="download" data-size="12"></span> .xml</button>
+                    <button id="bXmlCopyBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                    <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="bXmlOutput" data-expand-title="Beautified XML" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                  </div>
+                </div>
+                <pre class="code-pre tall-pre"><code id="bXmlOutput"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Declare in String & SQL Parameter Declaration Tool -->
+          <div class="card declare-string-card" style="margin-top: 1rem;">
+            <div class="card-header-row">
+              <div>
+                <strong class="code-meta"><span class="icon-slot" data-icon="terminal" data-size="14"></span> Declare in String &amp; SQL Parameter Declaration</strong>
+                <span class="muted small">Convert the active SQL, JSON, or XML above into an escaped string variable or SQL parameter declaration.</span>
+              </div>
+              <div class="btn-group">
+                <button id="bDeclareBtn" class="btn btn-primary btn-sm"><span class="icon-slot" data-icon="bolt" data-size="14"></span> Declare in String</button>
+                <button id="bDeclClearBtn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="form-row-3" style="margin-bottom:0.65rem;">
+              <div class="form-group">
+                <label for="bDeclTarget">Declaration Mode / Type</label>
+                <select id="bDeclTarget" class="select-input" style="width:100%;">
+                  <option value="sqlserver_decl">SQL Server Variable (DECLARE @Param)</option>
+                  <option value="sqlserver_param">SQL Parameter Declaration (SP / sp_executesql)</option>
+                  <option value="oracle_decl">Oracle PL/SQL Variable (DECLARE v_param)</option>
+                  <option value="oracle_param">Oracle Parameter Declaration (p_param IN ...)</option>
+                  <option value="csharp">C# Verbatim String (@"...")</option>
+                  <option value="js">JavaScript / TS Template String</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bDeclSqlType">SQL Parameter Data Type</label>
+                <select id="bDeclSqlType" class="select-input" style="width:100%;">
+                  <option value="NVARCHAR(MAX)">NVARCHAR(MAX)</option>
+                  <option value="VARCHAR(MAX)">VARCHAR(MAX)</option>
+                  <option value="XML">XML</option>
+                  <option value="CLOB">CLOB (Oracle)</option>
+                  <option value="VARCHAR2(32767)">VARCHAR2(32767) (Oracle)</option>
+                  <option value="XMLTYPE">XMLTYPE (Oracle)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bDeclVarName">Parameter / Variable Name</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input id="bDeclVarName" type="text" value="" placeholder="@Param_Name or v_param_name" />
+                  <label class="checkbox-pill" style="white-space:nowrap;"><input type="checkbox" id="bDeclSingleLine" /> Single-Line</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="bDeclOutputWrap" class="code-card hidden">
+              <div class="code-card-header">
+                <div class="code-meta">
+                  <span class="code-dialect-dot both"></span>
+                  <span id="bDeclOutLabel" class="code-lang-label">Declared String / SQL Parameter</span>
+                </div>
+                <div class="btn-group">
+                  <button id="bDeclCopyBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                  <button class="btn btn-ghost btn-xs btn-expand" data-expand-target="bDeclOutput" data-expand-title="Declared String Output" title="Expand"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                </div>
+              </div>
+              <pre class="code-pre"><code id="bDeclOutput"></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 9: SIDE-BY-SIDE DIFF COMPARE -->
+        <section id="view-compare" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Query &amp; Text Diff Compare</h1>
+              <p class="muted">Compare two <code>SELECT</code> queries, procedures, JSON, XML, or text files with inline word highlights, case sensitivity, whitespace &amp; newline (<code>CRLF</code> / <code>LF</code>) validation.</p>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" id="cmpViewModeSwitch">
+                <button class="seg-btn active" data-cmp-mode="split">Compare View</button>
+                <button class="seg-btn" data-cmp-mode="edit">Edit / Paste</button>
+                <button class="seg-btn" data-cmp-mode="unified">Unified Diff</button>
+              </div>
+              <button id="cmpSampleBtn" class="btn btn-secondary btn-sm">Sample SELECT Diff</button>
+              <button id="cmpSwapBtn" class="btn btn-ghost btn-sm" title="Swap Left and Right">⇄ Swap</button>
+              <button id="cmpClearBtn" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <!-- Diff Compare Options & Navigation Toolbar -->
+          <div class="card cmp-toolbar-card">
+            <div class="cmp-options-row">
+              <div class="exec-options-grid" style="margin-bottom:0;">
+                <label class="checkbox-pill"><input type="checkbox" id="cmpCaseSensitive" checked /> Case Sensitive</label>
+                <label class="checkbox-pill"><input type="checkbox" id="cmpStrictNewlines" checked /> Newline Validation (CRLF / LF)</label>
+                <label class="checkbox-pill"><input type="checkbox" id="cmpIgnoreBlank" /> Ignore Blank Lines</label>
+                <label class="checkbox-pill"><input type="checkbox" id="cmpOnlyDiffs" /> Show Diffs Only</label>
+                <select id="cmpWhitespace" class="select-input" style="min-width:165px;">
+                  <option value="exact">Whitespace: Exact</option>
+                  <option value="trim">Whitespace: Ignore Indent/Trailing</option>
+                  <option value="ignore_all">Whitespace: Ignore All</option>
+                </select>
+              </div>
+
+              <div class="btn-group">
+                <button id="cmpPrevDiffBtn" class="btn btn-secondary btn-xs" title="Previous difference (Alt+Up or [)">▲ Prev Diff <kbd class="btn-kbd">Alt+↑</kbd></button>
+                <button id="cmpNextDiffBtn" class="btn btn-secondary btn-xs" title="Next difference (Alt+Down or ])">▼ Next Diff <kbd class="btn-kbd">Alt+↓</kbd></button>
+                <button id="cmpFullscreenBtn" class="btn btn-secondary btn-xs" title="Fullscreen Side-by-Side Diff Popup"><span class="icon-slot" data-icon="maximize" data-size="12"></span> Fullscreen</button>
+                <button id="cmpCopyPatchBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy Diff Patch</button>
+              </div>
+            </div>
+
+            <div class="cmp-stats-bar" id="cmpStatsBar">
+              <span class="cmp-stat-pill eq"><strong id="cmpStatEq">0</strong> Equal</span>
+              <span class="cmp-stat-pill chg"><strong id="cmpStatChg">0</strong> Modified</span>
+              <span class="cmp-stat-pill add"><strong id="cmpStatAdd">0</strong> Added (+)</span>
+              <span class="cmp-stat-pill del"><strong id="cmpStatDel">0</strong> Deleted (-)</span>
+              <span class="cmp-eol-pill" id="cmpLeftEolBadge">Left EOL: —</span>
+              <span class="cmp-eol-pill" id="cmpRightEolBadge">Right EOL: —</span>
+              <span id="cmpDiffBlockIndicator" class="small muted"></span>
+              <span class="cmp-verdict" id="cmpVerdictBadge">Ready</span>
+            </div>
+          </div>
+
+          <!-- Unified Main Diff Compare Workspace -->
+          <div class="card cmp-main-card">
+            <div class="cmp-pane-headers">
+              <div class="cmp-pane-hdr">
+                <strong class="code-meta"><span class="code-dialect-dot ora"></span> Left (Original Query / Text)</strong>
+                <div class="btn-group">
+                  <button id="cmpEditLeftBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="edit" data-size="12"></span> Edit</button>
+                  <button id="cmpCopyLeftToRightBtn" class="btn btn-ghost btn-xs" title="Merge all Left to Right">Left → Right</button>
+                  <button id="cmpLoadLeftFileBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="upload" data-size="12"></span> File</button>
+                  <input id="cmpLeftFileInput" type="file" accept=".sql,.txt,.json,.xml,.csv,.log" class="hidden" />
+                  <button id="cmpCopyLeftBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                </div>
+              </div>
+              <div class="cmp-pane-hdr">
+                <strong class="code-meta"><span class="code-dialect-dot sql"></span> Right (Modified Query / Text)</strong>
+                <div class="btn-group">
+                  <button id="cmpEditRightBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="edit" data-size="12"></span> Edit</button>
+                  <button id="cmpCopyRightToLeftBtn" class="btn btn-ghost btn-xs" title="Merge all Right to Left">← Right to Left</button>
+                  <button id="cmpLoadRightFileBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="upload" data-size="12"></span> File</button>
+                  <input id="cmpRightFileInput" type="file" accept=".sql,.txt,.json,.xml,.csv,.log" class="hidden" />
+                  <button id="cmpCopyRightBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+                  <button id="cmpPaneFullscreenBtn" class="btn btn-ghost btn-xs" title="Open Fullscreen Side-by-Side Diff"><span class="icon-slot" data-icon="maximize" data-size="13"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Edit Mode (shown when Edit / Paste clicked) -->
+            <div id="cmpEditGrid" class="two-col-grid cmp-edit-grid hidden">
+              <div class="cmp-edit-col">
+                <textarea id="cmpLeftInput" class="cmp-edit-ta" spellcheck="false" placeholder="Paste original SQL (e.g. SELECT Column_1 FROM Schema_Name.Table_Name) or text..."></textarea>
+              </div>
+              <div class="cmp-edit-col">
+                <textarea id="cmpRightInput" class="cmp-edit-ta" spellcheck="false" placeholder="Paste modified SQL (e.g. SELECT Column_1 FROM Schema_Name.Table_Name) or text..."></textarea>
+              </div>
+            </div>
+            <div id="cmpEditActionsBar" class="cmp-edit-actions hidden">
+              <span class="small muted">Edit or paste queries above, then click Apply &amp; Highlight Differences.</span>
+              <button id="cmpApplyEditBtn" class="btn btn-primary btn-sm">✓ Compare &amp; Highlight Differences</button>
+            </div>
+
+            <!-- Highlighted Side-by-Side / Unified Diff Viewport -->
+            <div id="cmpDiffViewport" class="cmp-diff-viewport" title="Double-click to edit text"></div>
+            <pre class="hidden"><code id="cmpPatchRaw"></code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <div class="statusbar-group">
+        <span class="code-meta"><span class="dot dot-sql"></span> Ready &bull; Offline Mode</span>
+        <span id="statusQuerySummary">T-SQL &amp; Oracle PL/SQL Workbench</span>
+      </div>
+      <div class="statusbar-group statusbar-actions">
+        <span><kbd>Ctrl+K</kbd> Search</span>
+        <span>Zero External Dependencies</span>
+        <button id="footerSavedBtn" class="footer-saved-btn" data-view="saved" title="Saved Queries &amp; Snippets">
+          <span class="icon-slot" data-icon="star" data-size="13"></span>
+          <span>Saved</span>
+          <span class="topnav-count" id="topFavCount">0</span>
+        </button>
+        <button id="topCtaBuilder" class="footer-cta-btn">Build Query</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Expand Code Popup Modal -->
+  <div id="codeExpandModal" class="expand-modal hidden" role="dialog" aria-modal="true" aria-labelledby="expandModalTitle">
+    <div class="expand-modal-backdrop" id="expandModalBackdrop"></div>
+    <div class="expand-modal-dialog card code-card">
+      <div class="code-card-header expand-modal-header">
+        <div class="code-meta">
+          <span class="code-dialect-dot both"></span>
+          <span id="expandModalTitle" class="code-lang-label">Expanded Output</span>
+          <span id="expandModalMeta" class="small muted"></span>
+        </div>
+        <div class="btn-group">
+          <button id="expandCopyBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy</button>
+          <button id="expandCloseBtn" class="btn btn-ghost btn-xs" title="Close (Esc)"><span class="icon-slot" data-icon="close" data-size="14"></span> Close</button>
+        </div>
+      </div>
+      <pre class="code-pre expand-modal-pre"><code id="expandModalCode"></code></pre>
+    </div>
+  </div>
+
+  <!-- Fullscreen Side-by-Side Diff Compare Popup -->
+  <div id="cmpFullscreenModal" class="expand-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cmpFsTitle">
+    <div class="expand-modal-backdrop" id="cmpFsBackdrop"></div>
+    <div class="expand-modal-dialog card cmp-fs-dialog">
+      <div class="cmp-fs-header">
+        <div class="code-meta">
+          <span class="code-dialect-dot both"></span>
+          <strong id="cmpFsTitle">Query &amp; Text Diff Compare — Fullscreen</strong>
+          <span id="cmpFsBlockIndicator" class="small muted"></span>
+          <span id="cmpFsVerdictBadge" class="cmp-verdict"></span>
+        </div>
+        <div class="btn-group">
+          <button id="cmpFsPrevBtn" class="btn btn-secondary btn-xs" title="Previous difference (Alt+Up or [)">▲ Prev Diff <kbd class="btn-kbd">Alt+↑</kbd></button>
+          <button id="cmpFsNextBtn" class="btn btn-secondary btn-xs" title="Next difference (Alt+Down or ])">▼ Next Diff <kbd class="btn-kbd">Alt+↓</kbd></button>
+          <button id="cmpFsCopyLeftBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy Left</button>
+          <button id="cmpFsCopyRightBtn" class="btn btn-ghost btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy Right</button>
+          <button id="cmpFsCopyPatchBtn" class="btn btn-primary btn-xs"><span class="icon-slot" data-icon="copy" data-size="12"></span> Copy Patch</button>
+          <button id="cmpFsCloseBtn" class="btn btn-ghost btn-xs" title="Close (Esc)"><span class="icon-slot" data-icon="close" data-size="14"></span> Close</button>
+        </div>
+      </div>
+      <div class="cmp-pane-headers">
+        <div class="cmp-pane-hdr">
+          <strong class="code-meta"><span class="code-dialect-dot ora"></span> Left (Original Query / Text)</strong>
+        </div>
+        <div class="cmp-pane-hdr">
+          <strong class="code-meta"><span class="code-dialect-dot sql"></span> Right (Modified Query / Text)</strong>
+        </div>
+      </div>
+      <div id="cmpFsViewport" class="cmp-diff-viewport cmp-fs-viewport"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/config.js?v=1"></script>
+  <script defer src="js/protect.js?v=2"></script>
+  <script defer src="js/highlighter.js?v=14"></script>
+  <script defer src="js/icons.js?v=17"></script>
+  <script defer src="js/queries-data-part1.js?v=14"></script>
+  <script defer src="js/queries-data-part2.js?v=25"></script>
+  <script defer src="js/exec-generator.js?v=22"></script>
+  <script defer src="js/query-builder.js?v=32"></script>
+  <script defer src="js/beautifier.js?v=22"></script>
+  <script defer src="js/compare.js?v=22"></script>
+  <script defer src="js/utilities.js?v=32"></script>
+  <script defer src="js/app.js?v=36"></script>
+</body>
+</html>

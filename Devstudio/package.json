@@ -1,0 +1,10 @@
+{
+  "name": "sql-oracle-query-studio",
+  "version": "1.0.0",
+  "description": "Web application with 140+ ready-to-use SQL Server & Oracle queries and an EXEC query generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

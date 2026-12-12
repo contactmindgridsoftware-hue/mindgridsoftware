@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
 
   <!-- Bootstrap 5.3.3 CSS CDN -->
@@ -65,6 +65,9 @@
           <li class="nav-item">
             <a class="nav-link nav-link-custom" href="#contact">Contact</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#dev-studio" id="navDevStudio">Dev Studio</a>
+          </li>
         </ul>
         <div class="d-flex">
           <a href="#contact" class="btn-nav-cta" id="navCtaBtn">Get a Quote</a>
@@ -74,20 +77,65 @@
   </nav>
 
   <main>
-    <!-- 2. HERO SECTION -->
+    <!-- 2. HERO SECTION (Odoo-inspired layout with MindGrid Royal Blue palette) -->
     <header class="hero-section">
       <div class="container max-width-container">
-        <div class="row align-items-center">
-          <div class="col-12 col-lg-7 text-start">
-            <span class="hero-eyebrow">SOFTWARE COMPANY &middot; CHENNAI, INDIA</span>
-            <h1 class="hero-title">Enterprise Software Solutions Built for Scale</h1>
-            <p class="hero-subheadline">MindGrid Software delivers full-stack development, AI integration, and cloud
-              architecture for forward-thinking businesses.</p>
-            <div class="d-flex flex-wrap gap-3">
-              <a href="#portfolio" class="btn-hero-primary">Explore Our Work</a>
-              <a href="#contact" class="btn-hero-secondary">Contact Us</a>
+        <div class="hero-centered-intro">
+          <span class="hero-eyebrow">SOFTWARE COMPANY &middot; CHENNAI, INDIA</span>
+          <h1 class="hero-title">Enterprise Software Solutions <span class="odoo-hero-brush">Built for Scale</span></h1>
+          <p class="hero-subheadline">MindGrid Software delivers full-stack development, AI integration, and <span
+              class="odoo-hero-underline">cloud architecture</span> for forward-thinking businesses.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3 hero-cta-group">
+            <a href="#portfolio" class="btn-hero-primary">Explore Our Work</a>
+            <a href="#contact" class="btn-hero-secondary">Contact Us</a>
+            <a href="#dev-studio" class="btn-hero-studio"><i class="bi bi-terminal me-2" aria-hidden="true"></i>Open Dev Studio</a>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-4 hero-showcase-grid">
+          <!-- Odoo-style Modular App Suite Grid -->
+          <div class="col-12 col-lg-7">
+            <div class="odoo-app-suite-panel">
+              <div class="odoo-suite-header">
+                <span class="odoo-suite-label">MindGrid Ecosystem</span>
+                <span class="odoo-suite-hint">Click a module to explore</span>
+              </div>
+              <div class="odoo-app-grid">
+                <a href="#services" class="odoo-app-tile">
+                  <span class="odoo-app-icon"><i class="bi bi-laptop" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">Web Apps</span>
+                  <span class="odoo-app-sub">Portals &amp; SaaS</span>
+                </a>
+                <a href="#services" class="odoo-app-tile">
+                  <span class="odoo-app-icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">Mobile</span>
+                  <span class="odoo-app-sub">iOS &amp; Android</span>
+                </a>
+                <a href="#services" class="odoo-app-tile">
+                  <span class="odoo-app-icon"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">AI &amp; ML</span>
+                  <span class="odoo-app-sub">Automation</span>
+                </a>
+                <a href="#services" class="odoo-app-tile">
+                  <span class="odoo-app-icon"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">Cloud &amp; Ops</span>
+                  <span class="odoo-app-sub">CI/CD &amp; Scale</span>
+                </a>
+                <a href="#services" class="odoo-app-tile">
+                  <span class="odoo-app-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">API Hub</span>
+                  <span class="odoo-app-sub">Integrations</span>
+                </a>
+                <a href="#dev-studio" class="odoo-app-tile odoo-app-tile-featured">
+                  <span class="odoo-app-badge">Studio</span>
+                  <span class="odoo-app-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
+                  <span class="odoo-app-name">Dev Studio</span>
+                  <span class="odoo-app-sub">SQL &amp; Oracle</span>
+                </a>
+              </div>
             </div>
           </div>
+
           <div class="col-12 col-lg-5 hero-mockup-wrapper">
             <!-- CSS Dashboard Mockup (replaces generic hero images) -->
             <div class="dashboard-mockup">
@@ -242,6 +290,92 @@
               <p class="card-description">High-fidelity wireframes, interactive user journey maps, brand systems, and
                 interactive UI prototypes focused on usability.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5 DEV STUDIO DETAILS SECTION -->
+    <section id="dev-studio-overview" class="dev-studio-overview-section">
+      <div class="container max-width-container">
+        <div class="devstudio-spotlight-band fade-in-up">
+          <div class="section-header mb-5">
+            <span class="section-eyebrow">MINDGRID DEV STUDIO</span>
+            <h2 class="section-title"><span>SQL &amp; Oracle Query Studio — One Workbench</span></h2>
+            <p class="section-subtext">An integrated browser-based engineering workbench built for developers and DBAs.
+              Explore 165+ ready-to-use queries, build SQL visually, generate procedure EXECs, format payloads, and
+              compare diffs instantly.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/library" class="devstudio-feature-card" data-devstudio-view="library">
+                <div class="devstudio-feature-icon"><i class="bi bi-journal-code" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">Ready-to-Use Query Library</h3>
+                <p class="card-description">Browse &amp; search 165+ production-grade SQL Server (T-SQL) and Oracle
+                  (PL/SQL) templates across 9 categories with live parameter customization.</p>
+                <span class="devstudio-card-action">Open Query Library <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/builder" class="devstudio-feature-card" data-devstudio-view="builder">
+                <div class="devstudio-feature-icon"><i class="bi bi-grid-1x2" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">Visual Query Builder</h3>
+                <p class="card-description">Construct SELECT, JOIN, GROUP BY, UPDATE, and Temp table queries visually,
+                  complete with a side-by-side T-SQL &amp; PL/SQL syntax comparison map.</p>
+                <span class="devstudio-card-action">Open Query Builder <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/exec" class="devstudio-feature-card" data-devstudio-view="exec">
+                <div class="devstudio-feature-icon"><i class="bi bi-terminal" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">EXEC &amp; Bulk EXEC Generator</h3>
+                <p class="card-description">Parse stored procedure DDLs with OUT &amp; REFCURSOR parameters, or
+                  generate batch CSV/Excel and dynamic <code>sp_executesql</code> scripts.</p>
+                <span class="devstudio-card-action">Open EXEC Tool <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/beautifier" class="devstudio-feature-card" data-devstudio-view="beautifier">
+                <div class="devstudio-feature-icon"><i class="bi bi-stars" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">SQL, JSON &amp; XML Beautifier</h3>
+                <p class="card-description">Format or single-line SQL/PL-SQL queries, pretty-print &amp; sort JSON keys,
+                  and indent, minify, or validate XML payloads in one click.</p>
+                <span class="devstudio-card-action">Open Beautifier <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/compare" class="devstudio-feature-card" data-devstudio-view="compare">
+                <div class="devstudio-feature-icon"><i class="bi bi-layout-split" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">Side-by-Side Diff Compare</h3>
+                <p class="card-description">Compare SQL scripts and text side-by-side in fullscreen with diff
+                  navigation, patch copying, case checks, and CRLF/LF detection.</p>
+                <span class="devstudio-card-action">Open Diff Compare <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <a href="#dev-studio/utilities" class="devstudio-feature-card" data-devstudio-view="utilities">
+                <div class="devstudio-feature-icon"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></div>
+                <h3 class="card-title-custom">Utilities &amp; Saved Snippets</h3>
+                <p class="card-description">Split large Oracle IN-lists past the 1,000-item limit, favorite go-to
+                  templates, and store reusable custom snippets locally in your browser.</p>
+                <span class="devstudio-card-action">Open Utilities <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="devstudio-cta-bar">
+            <div class="devstudio-cta-meta">
+              <span class="devstudio-pill"><i class="bi bi-database me-1" aria-hidden="true"></i>SQL Server &amp; Oracle</span>
+              <span class="devstudio-pill"><i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>165+ Ready Queries</span>
+              <span class="devstudio-pill"><i class="bi bi-window me-1" aria-hidden="true"></i>Runs Inside Browser</span>
+            </div>
+            <a href="#dev-studio" class="btn-hero-primary mb-0">Launch Dev Studio <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -659,6 +793,15 @@
     </section>
   </main>
 
+  <!-- DEV STUDIO EMBEDDED WORKSPACE -->
+  <section id="devStudioSection" class="dev-studio-section d-none" aria-label="MindGrid Dev Studio">
+    <div id="devStudioLoader" class="dev-studio-loader">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+      <span>Loading Dev Studio...</span>
+    </div>
+    <iframe id="devStudioFrame" class="dev-studio-frame" title="MindGrid Dev Studio — SQL &amp; Oracle Query Studio"></iframe>
+  </section>
+
   <!-- 12. FOOTER -->
   <footer class="footer-custom">
     <div class="container max-width-container">
@@ -704,6 +847,7 @@
           <ul class="footer-links">
             <li><a href="#about">About MindGrid</a></li>
             <li><a href="#portfolio">Our Portfolio</a></li>
+            <li><a href="#dev-studio">Dev Studio</a></li>
             <li><a href="#about">How We Work</a></li>
             <li><a href="#contact">Contact Details</a></li>
           </ul>
