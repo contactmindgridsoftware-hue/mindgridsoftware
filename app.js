@@ -71,6 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Sticky Navbar background adjustment on scroll
   handleNavbarScroll();
+
+  // Dev Studio Navigation & View Switching
+  initDevStudioNavigation();
 });
 
 /* ==========================================================================
@@ -89,8 +92,15 @@ function handleNavbarScroll() {
 }
 
 function highlightActiveSection() {
-  const sections = document.querySelectorAll('section, header');
   const navLinks = document.querySelectorAll('.nav-link-custom');
+  if (document.body.classList.contains('dev-studio-active')) {
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#dev-studio');
+    });
+    return;
+  }
+
+  const sections = document.querySelectorAll('main section, main header');
   let currentActiveId = '';
 
   sections.forEach(section => {
@@ -101,12 +111,180 @@ function highlightActiveSection() {
     }
   });
 
+  if (!currentActiveId && window.scrollY < 120) {
+    currentActiveId = 'home';
+  }
+
   navLinks.forEach(link => {
     link.classList.remove('active');
     if (link.getAttribute('href') === `#${currentActiveId}`) {
       link.classList.add('active');
     }
   });
+}
+
+function initDevStudioNavigation() {
+  const mainEl = document.querySelector('main');
+  const footerEl = document.querySelector('footer.footer-custom');
+  const chatbotEl = document.getElementById('chatbotWidget');
+  const devStudioSection = document.getElementById('devStudioSection');
+  const devStudioFrame = document.getElementById('devStudioFrame');
+  const devStudioLoader = document.getElementById('devStudioLoader');
+  const navbar = document.querySelector('.navbar-custom');
+  const navbarCollapseEl = document.getElementById('navbarContent');
+
+  if (!mainEl || !devStudioSection || !devStudioFrame) return;
+
+  let pendingTargetView = null;
+  let isFrameLoaded = false;
+
+  function parseDevStudioHash(hash) {
+    if (!hash) return { isDevStudio: false, view: null };
+    if (hash === '#dev-studio') return { isDevStudio: true, view: null };
+    if (hash.startsWith('#dev-studio/')) {
+      const view = hash.slice('#dev-studio/'.length).trim();
+      return { isDevStudio: true, view: view || null };
+    }
+    return { isDevStudio: false, view: null };
+  }
+
+  function sendDevStudioView(viewName) {
+    if (!viewName || !devStudioFrame.contentWindow) return;
+    devStudioFrame.contentWindow.postMessage(
+      { type: 'DEVSTUDIO_NAVIGATE', view: viewName },
+      '*'
+    );
+  }
+
+  function syncNavHeight() {
+    if (!navbar) return;
+    devStudioSection.style.setProperty('--devstudio-nav-height', `${navbar.offsetHeight}px`);
+  }
+
+  function collapseMobileNav() {
+    if (navbarCollapseEl && navbarCollapseEl.classList.contains('show') && window.bootstrap) {
+      const collapseInstance = bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl);
+      collapseInstance.hide();
+    }
+  }
+
+  function openDevStudio(updateHash = true, targetView = null) {
+    if (navbar) navbar.classList.remove('navbar-scrolled');
+    syncNavHeight();
+
+    mainEl.classList.add('d-none');
+    if (footerEl) footerEl.classList.add('d-none');
+    if (chatbotEl) chatbotEl.classList.add('d-none');
+    devStudioSection.classList.remove('d-none');
+    document.body.classList.add('dev-studio-active');
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = '';
+    requestAnimationFrame(syncNavHeight);
+
+    if (!devStudioFrame.getAttribute('src')) {
+      pendingTargetView = targetView;
+      if (devStudioLoader) devStudioLoader.classList.remove('d-none');
+      devStudioFrame.addEventListener(
+        'load',
+        () => {
+          isFrameLoaded = true;
+          if (devStudioLoader) devStudioLoader.classList.add('d-none');
+          if (pendingTargetView) {
+            sendDevStudioView(pendingTargetView);
+            pendingTargetView = null;
+          }
+        },
+        { once: true }
+      );
+      const initialSrc = targetView
+        ? `Devstudio/index.html?view=${encodeURIComponent(targetView)}`
+        : 'Devstudio/index.html';
+      devStudioFrame.setAttribute('src', initialSrc);
+    } else {
+      if (devStudioLoader) devStudioLoader.classList.add('d-none');
+      if (targetView) {
+        if (isFrameLoaded) {
+          sendDevStudioView(targetView);
+        } else {
+          pendingTargetView = targetView;
+        }
+      }
+    }
+
+    const desiredHash = targetView ? `#dev-studio/${targetView}` : '#dev-studio';
+    if (updateHash && window.location.hash !== desiredHash) {
+      history.pushState(null, '', desiredHash);
+    }
+
+    highlightActiveSection();
+    collapseMobileNav();
+  }
+
+  function closeDevStudio(targetHash) {
+    if (!document.body.classList.contains('dev-studio-active')) return;
+
+    devStudioSection.classList.add('d-none');
+    mainEl.classList.remove('d-none');
+    if (footerEl) footerEl.classList.remove('d-none');
+    if (chatbotEl) chatbotEl.classList.remove('d-none');
+    document.body.classList.remove('dev-studio-active');
+
+    if (targetHash && targetHash !== '#home') {
+      const targetEl = document.querySelector(targetHash);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    highlightActiveSection();
+    collapseMobileNav();
+  }
+
+  document.querySelectorAll('a[href="#dev-studio"], a[href^="#dev-studio/"], [data-devstudio-view]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetView = link.dataset.devstudioView || parseDevStudioHash(link.getAttribute('href')).view;
+      openDevStudio(true, targetView);
+    });
+  });
+
+  document.querySelectorAll('.navbar-custom a[href^="#"]:not([href="#dev-studio"]):not([href^="#dev-studio/"])').forEach(link => {
+    link.addEventListener('click', e => {
+      const targetHash = link.getAttribute('href');
+      if (document.body.classList.contains('dev-studio-active')) {
+        e.preventDefault();
+        if (targetHash && window.location.hash !== targetHash) {
+          history.pushState(null, '', targetHash);
+        }
+        closeDevStudio(targetHash);
+      } else {
+        collapseMobileNav();
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (document.body.classList.contains('dev-studio-active')) {
+      syncNavHeight();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const parsed = parseDevStudioHash(window.location.hash);
+    if (parsed.isDevStudio) {
+      openDevStudio(false, parsed.view);
+    } else if (document.body.classList.contains('dev-studio-active')) {
+      closeDevStudio(window.location.hash || '#home');
+    }
+  });
+
+  const initialParsed = parseDevStudioHash(window.location.hash);
+  if (initialParsed.isDevStudio) {
+    openDevStudio(false, initialParsed.view);
+  }
 }
 
 /* ==========================================================================
